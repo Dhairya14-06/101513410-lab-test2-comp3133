@@ -1,0 +1,37 @@
+@if (loading()) {
+  <p>Loading mission details...</p>
+} @else if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+} @else if (mission(); as m) {
+  <div class="details-card">
+    <img
+      [src]="m.links.mission_patch_small || 'https://via.placeholder.com/220'"
+      [alt]="m.mission_name"
+      class="details-image"
+    />
+
+    <div class="details-info">
+      <h2>{{ m.mission_name }}</h2>
+      <p><strong>Flight Number:</strong> {{ m.flight_number }}</p>
+      <p><strong>Launch Year:</strong> {{ m.launch_year }}</p>
+      <p><strong>Rocket Name:</strong> {{ m.rocket.rocket_name }}</p>
+      <p><strong>Rocket Type:</strong> {{ m.rocket.rocket_type }}</p>
+      <p><strong>Launch Site:</strong> {{ m.launch_site?.site_name || 'N/A' }}</p>
+      <p><strong>Details:</strong> {{ m.details || 'No details available.' }}</p>
+
+      <div class="links">
+        @if (m.links.article_link) {
+          <a [href]="m.links.article_link" target="_blank">Article</a>
+        }
+        @if (m.links.wikipedia) {
+          <a [href]="m.links.wikipedia" target="_blank">Wikipedia</a>
+        }
+        @if (m.links.video_link) {
+          <a [href]="m.links.video_link" target="_blank">Video</a>
+        }
+      </div>
+
+      <button (click)="goBack()">Back</button>
+    </div>
+  </div>
+}

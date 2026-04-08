@@ -1,0 +1,15 @@
+<div class="filter-box">
+  <form [formGroup]="filterForm" class="filter-form">
+    <label for="launchYear">Launch Year:</label>
+
+    <select id="launchYear" formControlName="launchYear">
+      <option value="">Select Year</option>
+      @for (year of years; track year) {
+        <option [value]="year">{{ year }}</option>
+      }
+    </select>
+
+    <button type="button" (click)="applyFilter()">Filter</button>
+    <button type="button" (click)="clearFilter()">Clear</button>
+  </form>
+</div>

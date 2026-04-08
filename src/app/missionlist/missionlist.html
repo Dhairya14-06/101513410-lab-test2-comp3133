@@ -1,0 +1,37 @@
+<h2>SpaceX Mission Launch List</h2>
+
+<app-missionfilter (yearSelected)="onYearSelected($event)"></app-missionfilter>
+
+@if (loading()) {
+  <p>Loading missions...</p>
+} @else if (errorMessage()) {
+  <p class="error">{{ errorMessage() }}</p>
+} @else {
+  @if (selectedYear()) {
+    <p class="year-text">Showing results for year: {{ selectedYear() }}</p>
+  }
+
+  <div class="mission-list">
+    @for (mission of missions(); track mission.flight_number) {
+      <div class="mission-card">
+        <img
+          [src]="mission.links.mission_patch_small || 'https://via.placeholder.com/80'"
+          [alt]="mission.mission_name"
+          class="mission-image"
+        />
+
+        <div class="mission-info">
+          <h3>{{ mission.mission_name }}</h3>
+          <p><strong>Flight Number:</strong> {{ mission.flight_number }}</p>
+          <p><strong>Launch Year:</strong> {{ mission.launch_year }}</p>
+          <p><strong>Details:</strong> {{ mission.details || 'No details available.' }}</p>
+          <p><strong>Rocket:</strong> {{ mission.rocket.rocket_name }} ({{ mission.rocket.rocket_type }})</p>
+
+          <button (click)="viewDetails(mission.flight_number)">View Details</button>
+        </div>
+      </div>
+    } @empty {
+      <p>No missions found.</p>
+    }
+  </div>
+}
